@@ -1,0 +1,115 @@
+Build a lightweight, fully functional web application implementing an Information Security Management System (ISMS) aligned to ISO/IEC 27001. The app must include secure authentication, role-based access control, asset inventory, risk register, Statement of Applicability (SoA) mapping to Annex A controls, audit logging, simple incident reporting, and a dashboard for metrics. Keep resource usage minimal so the app runs comfortably within Replit’s free tier (avoid heavy services).
+
+High-level constraints:
+
+Use a minimal stack: Node.js + Express (backend) + SQLite (single-file DB) + React (frontend).
+
+No heavy external stacks (no Elasticsearch, no heavy container images, no external SaaS requiring paid plans).
+
+Single backend process. No background workers that run constantly.
+
+Limit dependencies to well-maintained, small packages (e.g., express, sqlite3, knex or better-sqlite3, jsonwebtoken, bcrypt, helmet, express-rate-limit, cors, and for frontend react, react-router, minimal UI lib or plain CSS).
+
+All secrets come from environment variables. Provide a .env.example.
+
+Provide a README with exact run commands for Replit and locally.
+
+Functional requirements (must be implemented):
+
+User management & authentication
+
+Register/login endpoints (backend). Use secure password hashing (bcrypt) and issue short-lived JWT access tokens with refresh tokens stored securely.
+
+Roles: admin, security_officer, staff, auditor. Role-based authorization for API routes.
+
+Basic MFA simulation: support TOTP (optional) OR a simple verification code flow to demonstrate MFA concept.
+
+Asset inventory
+
+CRUD for assets (id, name, owner, IP, OS, classification, location, CIA impact rating, notes).
+
+Import/export CSV.
+
+Risk register
+
+Create/edit risks with likelihood, impact, controls, mitigation plan, status. Automatic risk score = likelihood * impact.
+
+Filter and export risk list.
+
+Statement of Applicability (SoA) & Annex A mapping
+
+Provide an editable SoA table that maps implemented controls to ISO/IEC 27001 Annex A control IDs (A.x.y) and evidence notes.
+
+Ship with a seeded minimal Annex A control list (core controls only) so reviewer sees mapping examples.
+
+Audit & event logging
+
+Centralized audit trail table (user, action, timestamp, affected_resource, ip). All security-relevant actions must be logged (login attempts, asset changes, risk changes, SoA edits).
+
+Admin UI to filter and download audit logs (CSV/JSON).
+
+Incident reporting
+
+Simple incident creation form, state machine (reported → investigated → resolved), link to affected assets and risks.
+
+Dashboard & metrics
+
+Small dashboard showing: total assets, open risks, critical vulnerabilities (seeded), recent incidents, detection & response metrics (simulated).
+
+Expose endpoints that return JSON for dashboard charts.
+
+Secure development & runtime practices
+
+Input validation on all endpoints (validate body params).
+
+Use helmet, express-rate-limit, cors configured for dev only.
+
+Protect against common web vulnerabilities (XSS/CSRF guidance — include server-side CSRF token for form endpoints or use SameSite cookies and JWT Authorization header pattern).
+
+Sanitize and parameterize DB queries (no raw string concatenation).
+
+Testing & CI
+
+Include unit tests for key backend endpoints (Jest or similar) and a couple of simple frontend component tests.
+
+Provide npm scripts: start, dev, migrate, seed, test.
+
+Docs & deliverables
+
+README with: app overview, tech stack, setup on Replit, local setup, endpoints list (brief), environment variables, how to run tests, how to seed demo data.
+
+OpenAPI (Swagger) JSON for the backend endpoints (auto-generate or provide a openapi.json file).
+
+A short SoA export file (CSV) and a PDF/markdown summary mapping implemented controls to Annex A IDs.
+
+Non-functional & resource constraints (explicit):
+
+Use SQLite DB stored in project disk (no external DB). Keep schema tiny and index only key columns.
+
+Avoid persistent background daemons. For any periodic job (e.g., log rotation demo), provide a manual script npm run rotate-logs that can be run on demand.
+
+Bundle size: do not include heavy UI frameworks. Keep frontend JS bundle < 2–3 MB after build.
+
+Use server-side rendering optional; but SPA with React is ok as long as code-splitting is minimal.
+
+Acceptance criteria (how the app will be judged functional):
+
+Can register and login as admin and create assets, risks, and incidents.
+
+Admin can map 5 seeded Annex A controls in SoA and export the SoA CSV.
+
+Audit log captures and displays at least 10 events after manual interactions.
+
+Dashboard shows counts and lists correctly from DB.
+
+npm test passes.
+
+Runs in Replit: npm install && npm run dev launches backend+frontend and the UI loads within Replit webview without heavy CPU/memory spikes.
+
+Security & compliance notes to developer:
+
+The app is a demo/proof-of-concept for an ISMS and must not be used in production without a full security review.
+
+Log sensitive values only as hashes/IDs; never log plaintext passwords or secrets.
+
+Provide a SECURITY.md with responsible disclosure guidance and a list of known limitations.
